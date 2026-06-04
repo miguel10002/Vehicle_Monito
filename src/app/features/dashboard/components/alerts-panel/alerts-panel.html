@@ -1,0 +1,35 @@
+<div class="card" style="height: 100%; display: flex; flex-direction: column;">
+  <div class="card-header">
+    <div class="card-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--red-alert)" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Alertas de Velocidad
+    </div>
+    <button class="btn btn-outline btn-sm" style="font-size: 9px; padding: 2px 8px;">LIMPIAR</button>
+  </div>
+  
+  <div class="alerts-list" style="flex: 1; overflow-y: auto; padding: 10px;">
+    @for (alert of alertService.alerts(); track alert.vehicleId) {
+      <div class="alert-item" [class.warn]="alert.severity === 'medium'">
+        <div class="alert-row1">
+          <div class="alert-vehicle">
+            🆔 #{{ alert.vehicleId }} — {{ alert.vehicleType | titlecase }}
+          </div>
+          <div class="alert-speed" [class.warn]="alert.severity === 'medium'">
+            {{ alert.speed }} km/h
+          </div>
+        </div>
+        <div class="alert-row2">
+          <div class="alert-meta">Sobre el límite · {{ alert.time }}</div>
+          <span class="alert-severity" [class]="'sev-' + alert.severity">
+            {{ alert.severity | uppercase }}
+          </span>
+        </div>
+      </div>
+    } @empty {
+      <div class="no-alerts">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        SIN INFRACCIONES
+      </div>
+    }
+  </div>
+</div>

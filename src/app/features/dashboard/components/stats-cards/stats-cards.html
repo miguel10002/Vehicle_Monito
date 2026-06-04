@@ -1,0 +1,48 @@
+<div class="stats-grid">
+  <div class="stat-card" style="--accent-color:var(--cyan-bright)">
+    <div class="stat-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    </div>
+    <div class="stat-label">Vehículos Detectados</div>
+    <div class="stat-value">{{ statsService.stats().totalVehicles }}</div>
+    <div class="stat-sub">
+      <span class="stat-trend">↑</span>
+      <span>+{{ statsService.stats().totalVehicles }} esta sesión</span>
+    </div>
+  </div>
+
+  <div class="stat-card" style="--accent-color:var(--blue-accent)">
+    <div class="stat-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    </div>
+    <div class="stat-label">Velocidad Promedio</div>
+    <div class="stat-value">{{ statsService.stats().averageSpeed }}<span class="stat-unit">km/h</span></div>
+    <div class="stat-sub"><span style="color:var(--text-muted)">Límite: 80 km/h</span></div>
+  </div>
+
+  <div class="stat-card" style="--accent-color:var(--red-alert)">
+    <div class="stat-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <div class="stat-label">Excesos Detectados</div>
+    <div class="stat-value" style="color: var(--red-alert);">{{ statsService.stats().overspeedCount }}</div>
+    <div class="stat-sub">
+      <span [style.color]="statsService.stats().overspeedCount > 0 ? 'var(--red-alert)' : 'var(--text-muted)'">
+        {{ statsService.stats().overspeedCount > 0 ? '⚠ Infracciones detectadas' : 'Sin infracciones' }}
+      </span>
+    </div>
+  </div>
+
+  <div class="stat-card" style="--accent-color:var(--green-active)">
+    <div class="stat-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </div>
+    <div class="stat-label">Estado Sistema IA</div>
+    <div class="stat-value" style="font-size:18px; padding-top:12px;">
+      <span class="status-pill pill-green" style="padding:6px 14px; font-size: 11px;">
+        <span class="dot-pulse dot-green"></span>ACTIVO
+      </span>
+    </div>
+    <div class="stat-sub">FPS: 24 &nbsp;·&nbsp; 00:08:12</div>
+  </div>
+</div>

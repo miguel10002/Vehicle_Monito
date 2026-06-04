@@ -1,0 +1,56 @@
+<div class="camera-card">
+  <div class="camera-header">
+    <div class="cam-title">
+      <div class="ping-wrap"><div class="ping-dot"></div><div class="ping-ring"></div></div>
+      CAM-01 — EN VIVO
+    </div>
+    <div class="cam-controls">
+      <span class="status-pill pill-green" style="font-size:9px">STREAM ACTIVO</span>
+      <button class="btn btn-outline btn-sm" style="padding: 3px 10px; font-size: 10px;">
+        <span>Detener</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="cam-feed-wrap">
+    @if (isOnline()) {
+      <img
+        [src]="streamUrl"
+        alt="Video Feed"
+        (error)="handleError()"
+        style="width:100%; height:100%; object-fit:cover; display:block"
+      />
+    } @else {
+      <div class="cam-offline" style="display: flex;">
+        <div class="cam-offline-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--cyan-bright)" stroke-width="1.5"><path d="M23 7L16 12L23 17V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/><line x1="1" y1="1" x2="23" y2="23" stroke="var(--red-alert)"/></svg>
+        </div>
+        <div class="cam-offline-text">STREAM NO DISPONIBLE<br/>Iniciando backend Flask...</div>
+        <div class="cam-offline-url">http://localhost:8000/video_feed</div>
+        <button class="btn btn-outline btn-sm" (click)="retryStream()" style="margin-top:8px">Reintentar Conexión</button>
+      </div>
+    }
+
+    <div class="cam-hud">
+      <div class="cam-corner cam-corner-tl"></div>
+      <div class="cam-corner cam-corner-tr"></div>
+      <div class="cam-corner cam-corner-bl"></div>
+      <div class="cam-corner cam-corner-br"></div>
+      <div class="cam-radar"></div>
+      <div class="cam-scan-line"></div>
+      
+      <div class="cam-status-bar">
+        <div class="cam-stat-item">REC<span style="color:var(--red-alert)">●</span></div>
+        <div class="cam-stat-item">RES<span>1280×720</span></div>
+        <div class="cam-stat-item">FPS<span>24</span></div>
+        <div class="cam-stat-item">LAT<span>12ms</span></div>
+        <div class="cam-stat-item">VEH<span>{{ vehicleService.vehicles().length }}</span></div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="cam-footer">
+    <span class="cam-footer-info">CODEC: MJPEG · TCP/IP · localhost:8000</span>
+    <span class="cam-footer-info">02:41:31</span>
+  </div>
+</div>
